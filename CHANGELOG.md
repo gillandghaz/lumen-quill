@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2 · 2027-01-10
+
+Dependencies and security:
+- Next.js 16.5.3, firebase-admin 14.7.0, @firebase/app 0.16.8, @firebase/auth 1.13.13.
+- ESLint 10.17.0, typescript-eslint 8.76.0, @types/node 24.19.5, @types/react 19.3.4.
+- `npm audit` reports 0 vulnerabilities.
+
 ## 2.0.1 · 2027-01-07
 
 Fixes:
