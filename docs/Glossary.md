@@ -12,7 +12,9 @@
 | **Notes (tab)** | Home tab listing every dated entry, newest first |
 | **Overview** | Home tab with today, totals, streak and recent notes |
 | **Streak** | Consecutive days with writing, ending today or yesterday |
-| **Sonata / Palace** | The two display modes: modern celestial / classic European court |
+| **Mode** | One of four display themes: Casebook, Salon, Evidence, Rose. Retired modes (Sonata, Palace) map to Salon and Casebook |
+| **Mode view** | The Home tab only one mode has: Case files (Casebook), Gallery (Salon), Case board (Evidence), Stage (Rose) |
+| **Scenery** | The layered, decorative backdrop of every page (client/theme/scenery.ts) |
 | **Open on** | Preference: which Home tab opens first |
 | **A new day** | Preference: ask, always continue, or always start a new note |
 | **Interchange format** | The `.md` / `.txt` layout: `# Title`, `## YYYY-MM-DD`, notes separated by `<!-- lumen:note -->` |

@@ -6,7 +6,7 @@ ENGLISH
 ================================================================================
 
 This software and all of its source code, documentation, designs, interface
-(including the Sonata and Palace modes), logo, the name "Lumen Quill", assets and
+(including the Casebook, Salon, Evidence and Rose modes), logo, the name "Lumen Quill", assets and
 related files (the "Software") are the property of the copyright holder and are
 PROTECTED by law, including Law of the Republic of Indonesia No. 28 of 2014 on
 Copyright.
@@ -35,9 +35,10 @@ THE COPYRIGHT HOLDER BE LIABLE FOR ANY DAMAGES ARISING FROM THE USE OF THE
 SOFTWARE.
 
 Third-party components remain under their own licences: the libraries in
-package.json (see each package's licence), and the fonts Inter, Rajdhani, Cinzel,
-Cormorant Garamond and JetBrains Mono (SIL Open Font License 1.1) bundled at
-build time.
+package.json (see each package's licence), the fonts Cinzel, Cinzel Decorative, Libre Caslon Text, Courier Prime, Caveat, Dancing Script, Source Serif 4, IM Fell English, Pinyon
+Script, Special Elite and JetBrains Mono (SIL Open Font License 1.1 / Apache 2.0)
+bundled at build time, and the background music recordings in public/music, which
+are in the public domain or CC0 (see docs/Credits.md).
 
 Permission requests: contact the repository owner privately through GitHub.
 
@@ -46,7 +47,7 @@ BAHASA INDONESIA
 ================================================================================
 
 Perangkat lunak ini beserta seluruh kode sumber, dokumentasi, desain, tampilan
-(termasuk mode Sonata dan Palace), logo, nama "Lumen Quill", aset, dan berkas
+(termasuk mode Casebook, Salon, Evidence, dan Rose), logo, nama "Lumen Quill", aset, dan berkas
 terkait ("Perangkat Lunak") adalah milik pemegang hak cipta dan DILINDUNGI
 undang-undang, termasuk Undang-Undang Republik Indonesia Nomor 28 Tahun 2014
 tentang Hak Cipta.
@@ -78,8 +79,9 @@ HAK CIPTA TIDAK BERTANGGUNG JAWAB ATAS KERUGIAN APA PUN YANG TIMBUL DARI
 PENGGUNAAN PERANGKAT LUNAK.
 
 Komponen pihak ketiga tetap tunduk pada lisensinya masing-masing: pustaka di
-package.json (lihat lisensi tiap paket), serta font Inter, Rajdhani, Cinzel,
-Cormorant Garamond, dan JetBrains Mono (SIL Open Font License 1.1) yang
-disertakan saat build.
+package.json (lihat lisensi tiap paket), font Cinzel, Cinzel Decorative, Libre Caslon Text, Courier Prime, Caveat, Dancing Script, Source Serif 4, IM Fell English, Pinyon Script,
+Special Elite, dan JetBrains Mono (SIL Open Font License 1.1 / Apache 2.0) yang
+disertakan saat build, serta rekaman musik latar di public/music yang berstatus
+domain publik atau CC0 (lihat docs/Credits.md).
 
 Permintaan izin: hubungi pemilik repositori secara pribadi melalui GitHub.

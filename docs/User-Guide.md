@@ -16,7 +16,7 @@ How to use Lumen Quill, for writers and for the administrator. All screenshots u
 
 ## 1. Signing in
 
-<img src="images/03-sign-in.png" alt="Sign-in page" width="720">
+<img src="images/03-sign-in.jpg" alt="Sign-in page" width="720">
 
 - **Continue with Google**, or your **e-mail and password**.
 - There is no sign-up. Ask the administrator for an account.
@@ -45,19 +45,19 @@ You can make either choice automatic under **Settings → Preferences → A new 
 
 ### Overview
 
-<img src="images/04-home-overview.png" alt="Home, Overview" width="720">
+<img src="images/04-home-overview.jpg" alt="Home, Overview" width="720">
 
 Today's date with **Write today** / **Continue writing**, your totals (notes, days written, words, current streak) and the five most recently created notes.
 
 ### Notes
 
-<img src="images/05-home-notes.png" alt="Home, Notes" width="720">
+<img src="images/05-home-notes.jpg" alt="Home, Notes" width="720">
 
 Every dated entry across all notes, newest first, grouped by month, 20 per page. Click one to open its note at that day.
 
 ### Archive
 
-<img src="images/06-home-archive.png" alt="Home, Archive" width="720">
+<img src="images/06-home-archive.jpg" alt="Home, Archive" width="720">
 
 All notes in the order they were **created** (newest first; editing never reshuffles them), 20 per page. **Search** looks through titles.
 
@@ -67,7 +67,7 @@ Which tab opens first is set under **Settings → Preferences → Open on**; cli
 
 ## 3. Writing a note
 
-<img src="images/08-note-sonata.png" alt="A note" width="720">
+<img src="images/08-note.jpg" alt="A note" width="720">
 
 - A note is a stack of **dated sections**. Only **today's** section can be written; earlier days are **locked** (read-only, sized to their text). They can still be deleted with **Delete day**.
 - Opening a note lands on today's section with the cursor after the last character. Continuing on the same day adds a new line for you.
@@ -89,9 +89,9 @@ To change an earlier day: export the note, edit the file, and import it as a new
 - **Password**: if you have one, **Send reset link** e-mails a one-time link (the password is never changed inside the app). A Google-only account can **create a password** here (sign in again first if it has been more than 10 minutes).
 - **Sign out everywhere** ends every session on every device.
 
-<img src="images/12-settings-preferences.png" alt="Settings, Preferences" width="720">
+<img src="images/12-settings-preferences.jpg" alt="Settings, Preferences" width="720">
 
-**Preferences**: mode (Sonata / Palace), the Home tab to open on, what happens on a new day (Ask / Continue / New note), time zone (decides which date a new entry gets) and text size. Changes save instantly.
+**Preferences**: mode (Casebook / Salon / Evidence / Rose), background music (on/off and volume, kept on this device), the Home tab to open on, what happens on a new day (Ask / Continue / New note), time zone (decides which date a new entry gets) and text size. Changes save instantly.
 
 ## 5. Export and import
 
@@ -153,12 +153,27 @@ The administrator has an extra **Admin** section under Settings.
 
 ## 7. Modes
 
-| Sonata | Palace |
-|---|---|
-| <img src="images/01-landing-sonata.png" alt="Sonata" width="420"> | <img src="images/02-landing-palace.png" alt="Palace" width="420"> |
-| Night sky, aurora haze, ivory type, gold filaments, bracketed panels | Silver vellum, royal ink, gilded double rules, engraved capitals, a ruled page |
+Four modes. Each one changes the whole scenery (several layers that drift with the cursor and the scroll), the type, the buttons and fields, how things react when you point at them, the way the page changes when you switch, the music, and adds **one Home tab of its own**.
 
-<img src="images/10-home-palace.png" alt="Home in Palace" width="720">
+| Mode | Scenery | Pointing at things | Switching in | Its own view | Music |
+|---|---|---|---|---|---|
+| **Casebook** | Paper case-sheets with torn edges on an old city map; pocket watch, quill, violet ribbon | Sheets lift and straighten, an ink line is drawn; a quill follows the cursor (its nib on the pointer) and tips forward to write over links | A fresh sheet slides across | **Case files**: a drawer of folders, the one you choose is drawn out and opened | Schumann, Träumerei |
+| **Salon** | A lamplit salon, gilt and lacquer, a poster frame and a wax seal | A gold sheen sweeps across; the lamp light follows the cursor | The lamps go down and come back up | **Gallery**: notes in gilded frames; the camera walks up to one | Chopin, Waltz Op. 69 No. 1 |
+| **Evidence** | A detective's board; index cards and photos pinned and tied with red thread; typed notes | Cards come off the board, threads light up; a magnifying glass | A camera flash | **Case board**: the camera zooms into a card in 3D | Rachmaninoff, Prelude in C-sharp minor |
+| **Rose** | A dark stage, crimson velvet, roses, a spotlight, script headings | A crimson glow, a gold line, falling petals | Velvet curtains close and open | **Stage**: notes on a turning ring | Debussy, Clair de lune |
+
+| | |
+|---|---|
+| <img src="images/01-landing-casebook.jpg" alt="Casebook" width="420"> | <img src="images/01-landing-salon.jpg" alt="Salon" width="420"> |
+| <img src="images/01-landing-evidence.jpg" alt="Evidence" width="420"> | <img src="images/01-landing-rose.jpg" alt="Rose" width="420"> |
+| <img src="images/10-view-case-files.jpg" alt="Case files" width="420"> | <img src="images/10-view-gallery.jpg" alt="Gallery" width="420"> |
+| <img src="images/10-view-case-board.jpg" alt="Case board" width="420"> | <img src="images/10-view-stage.jpg" alt="Stage" width="420"> |
+
+**One hand per mode.** Every mode writes everything (headings, text, buttons, menus and your notes) in a single hand or typewriter; only the name Lumen Quill keeps its engraved capitals: Casebook a clerk's typewriter (Courier Prime), Salon a pen on letter paper (Caveat), Evidence a worn typewriter (Special Elite), Rose a clear joined hand (Dancing Script).
+
+**Music** is off until you switch it on (the note button in the top bar, or Settings → Preferences). It is remembered on this device only, and changing mode cross-fades to that mode's piece.
+
+**Selecting text**: your notes and other writing can be selected and copied; buttons, tabs, labels and cards cannot, so a stray drag never paints them.
 
 On a phone the same pages stack into one column:
 

@@ -1,7 +1,7 @@
 <h1 align="center">Lumen Quill</h1>
 
 <p align="center">
-  <strong>A private journal of dated notes, in two moods: Sonata and Palace.</strong><br>
+  <strong>A private journal of dated notes, in four modes: Casebook, Salon, Evidence and Rose.</strong><br>
   Same day, keep writing · a new day, continue or begin anew · earlier days locked · light Markdown export and import
 </p>
 
@@ -15,7 +15,7 @@
   <img alt="License" src="docs/badges/license.svg">
 </p>
 
-<p align="center"><img src="docs/images/04-home-overview.png" alt="Lumen Quill Home in the Sonata mode, with sample data" width="900"></p>
+<p align="center"><img src="docs/images/04-home-overview.jpg" alt="Lumen Quill Home in the Casebook mode, with sample data" width="900"></p>
 
 > Every screenshot uses **sample data** (a temporary demo account with generated notes). [Changelog](CHANGELOG.md)
 
@@ -44,7 +44,7 @@ Lumen Quill keeps your writing by the day you wrote it. One note is a stack of d
 |---|---|
 | **Users** | Invitation only. There is no sign-up; the single administrator creates every account |
 | **Sign-in** | Google, or e-mail + password (password changes only through an e-mailed link) |
-| **Modes** | **Sonata** (modern, celestial) and **Palace** (classic, European court) |
+| **Modes** | **Casebook** (case-sheets on a map), **Salon** (lamps and gilt), **Evidence** (the red-thread board) and **Rose** (velvet and roses). Each has its own scenery, music and a view of its own |
 | **Language** | English interface, English documentation and code |
 | **Devices** | Desktop, tablet and phone browsers |
 
@@ -59,10 +59,12 @@ Lumen Quill keeps your writing by the day you wrote it. One note is a stack of d
 
 | | |
 |---|---|
-| <img src="docs/images/01-landing-sonata.png" alt="Landing page, Sonata" width="440"><br>**Landing page**, Sonata | <img src="docs/images/02-landing-palace.png" alt="Landing page, Palace" width="440"><br>**Landing page**, Palace |
-| <img src="docs/images/05-home-notes.png" alt="Home, Notes" width="440"><br>**Home → Notes**: every dated entry, newest first | <img src="docs/images/06-home-archive.png" alt="Home, Archive" width="440"><br>**Home → Archive**: notes in creation order, numbered pages |
-| <img src="docs/images/07-write-today-dialog.png" alt="Write today dialog" width="440"><br>**Write today** on a new day: continue or begin anew | <img src="docs/images/08-note-sonata.png" alt="A note in Sonata" width="440"><br>**A note**: locked earlier days, today's box with live **bold** / *italic* |
-| <img src="docs/images/09-note-palace.png" alt="A note in Palace" width="440"><br>**Palace** mode on a ruled page | <p align="center"><img src="docs/images/14-mobile-note.png" alt="Phone" width="200"><br><strong>Phone</strong></p> |
+| <img src="docs/images/01-landing-casebook.jpg" alt="Landing page, Casebook" width="440"><br>**Casebook** | <img src="docs/images/01-landing-salon.jpg" alt="Landing page, Salon" width="440"><br>**Salon** |
+| <img src="docs/images/01-landing-evidence.jpg" alt="Landing page, Evidence" width="440"><br>**Evidence** | <img src="docs/images/01-landing-rose.jpg" alt="Landing page, Rose" width="440"><br>**Rose** |
+| <img src="docs/images/10-view-case-board.jpg" alt="Case board" width="440"><br>**Evidence → Case board**: notes tied with red thread; a card zooms in, in 3D | <img src="docs/images/10-view-gallery.jpg" alt="Gallery" width="440"><br>**Salon → Gallery**: notes hung in gilded frames |
+| <img src="docs/images/10-view-case-files.jpg" alt="Case files" width="440"><br>**Casebook → Case files**: a drawer of folders | <img src="docs/images/10-view-stage.jpg" alt="Stage" width="440"><br>**Rose → Stage**: notes on a turning ring |
+| <img src="docs/images/05-home-notes.jpg" alt="Home, Notes" width="440"><br>**Home → Notes**: every dated entry, newest first | <img src="docs/images/08-note.jpg" alt="A note in Rose" width="440"><br>**A note**: locked earlier days, today's ruled page with live **bold** / *italic* |
+| <img src="docs/images/07-write-today-dialog.png" alt="Write today dialog" width="440"><br>**Write today** on a new day: continue or begin anew | <p align="center"><img src="docs/images/14-mobile-note.png" alt="Phone" width="200"><br><strong>Phone</strong></p> |
 | <img src="docs/images/13-settings-data.png" alt="Settings, Data" width="440"><br>**Settings → Data**: export, large imports, delete all | <img src="docs/images/16-admin-statistics.png" alt="Admin statistics" width="440"><br>**Admin → Statistics** with auto-delete |
 
 The full illustrated guide is in [docs/User-Guide.md](docs/User-Guide.md).
@@ -159,6 +161,7 @@ Setting up from scratch: [Operations.md → Setup](docs/Operations.md#1-setting-
 | [Troubleshooting.md](docs/Troubleshooting.md) | Symptoms, causes, fixes |
 | [Dependencies.md](docs/Dependencies.md) | Why each library is used, and pins |
 | [Glossary.md](docs/Glossary.md) | Terms |
+| [Credits.md](docs/Credits.md) | Music, images and fonts |
 | [Agent.md](docs/Agent.md) | Context and rules for continuing the project with an AI assistant |
 
 ## Security

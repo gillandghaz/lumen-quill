@@ -25,7 +25,9 @@ client/
   auth/               Firebase client SDK (only here), sign-in actions, session watcher
   components/         UI (home/, settings/, settings/admin/)
   lib/                api() with cache and de-duplication, importer, unsaved-changes guard, avatar resize
-  theme/              globals.css (tokens for Sonata and Palace), ui.css (motion and components)
+  theme/              globals.css (structure), ui.css (motion and components), modes.css (the four modes),
+                      modeviews.css + modeviews.ts (each mode's own Home view), scenery.ts (layered backdrop,
+                      cursor effects, mode transitions), music.ts (background music, off by default)
 server/
   firebase.ts         the only Admin SDK import (one Firestore instance per process)
   auth.ts             session verification with a 60 s revocation check cache
@@ -90,6 +92,6 @@ Today's box is a transparent `<textarea>` over a styled mirror. Both share the s
 - italic slants **each word** with `transform: skewX(-12deg)` on an inline-block (same width, and lines still break between words). A font-based slant is not used: browsers may skip synthetic oblique for variable fonts, and a real italic face has different widths;
 - markers keep their width and are only visually scaled and faded.
 
-Read-only views (locked days) use the real italic faces (Inter Italic, Cormorant Garamond Italic).
+Read-only views (locked days) use the real italic faces of the mode (IM Fell English Italic or Source Serif 4 Italic).
 
 Tests check that the mirror contains exactly the typed characters, including inside italic words.

@@ -28,7 +28,7 @@ MY REQUEST
 Lumen Quill is a private, invitation-only journal of dated notes.
 - **Stack:** Next.js 16 (React 19, TypeScript) on Vercel `sin1`, Firebase Auth, and Cloud Firestore `asia-southeast1` (Spark plan).
 - **Server:** the server is the only party that touches Firestore; rules deny every client.
-- **Modes:** two display modes, Sonata (modern) and Palace (classic).
+- **Modes:** four display modes (Casebook, Salon, Evidence, Rose); each has its own scenery, effects, music and Home view. Retired values sonata/palace are mapped by `toMode` (shared/limits.ts).
 - **Language:** the interface and the docs are in English.
 
 ## 3. Decisions by the owner (do not change without asking)
