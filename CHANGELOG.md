@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 · 2027-01-07
+
+Fixes:
+- **The typing caret no longer cuts through letters.** Hands (Caveat, Dancing Script) and, less so, typewriters draw strokes past their own width, so the caret line between two letters went through them. Notes now have a little tracking per mode (Rose the most), the same on the editor and its live mirror, so the caret keeps its own lane and still lands exactly between letters. Read views use the same spacing, so nothing moves when you start typing.
+
 ## 2.0.0 · 2027-01-06
 
 A new look: four modes replace Sonata and Palace (accounts and browsers that still have the old values get Salon and Casebook):

@@ -969,3 +969,17 @@ body { scrollbar-width: none; }
   [data-mode] :is(.note-card, .timeline-item, .stat, .panel), [data-mode] .timeline > div .timeline-item { rotate: none !important; margin-left: 0 !important; margin-right: 0 !important; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------------------------------------------------------------------
+   The caret never cuts through a letter. Hands (and, less so, typewriters)
+   draw strokes past their own advance width, so a caret standing between two
+   letters went through them. A little tracking gives the caret its own lane.
+   The same value is on the textarea and on its mirror (both are .editor), so
+   the caret still lands exactly between the letters; read views use it too,
+   so the text does not jump when you start typing.
+   --------------------------------------------------------------------- */
+[data-mode] { --note-tracking: 0.04em; }
+[data-mode="salon"] { --note-tracking: 0.075em; }
+[data-mode="rose"] { --note-tracking: 0.12em; }
+[data-mode] :is(.editor, .entry-read) { letter-spacing: var(--note-tracking); }
+[data-mode] .hero-card .sample { letter-spacing: var(--note-tracking); }
