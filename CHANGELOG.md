@@ -1,5 +1,36 @@
 # Changelog
 
+## 2.0.0 · 2027-01-06
+
+A new look: four modes replace Sonata and Palace (accounts and browsers that still have the old values get Salon and Casebook):
+- **Casebook**: paper case-sheets with torn edges on an old city map, pocket watch, quill and violet ribbon. Its own view: **Case files**, a drawer of folders.
+- **Salon**: a lamplit salon with gilt and lacquer, a poster frame and a wax seal. Its own view: **Gallery**, notes in gilded frames.
+- **Evidence**: a detective's board, index cards and photos tied with red thread, typed notes. Its own view: **Case board**, notes tied with red thread.
+- **Rose**: a dark stage of crimson velvet and roses, script headings. Its own view: **Stage**, notes on a turning ring.
+
+Every mode has:
+- **Layered scenery** that drifts with the cursor and the scroll (ground, far props, near props, content, light and dust).
+- **Its own hover effects and cursor companion** (a quill, lamp light, a magnifying glass, falling petals) and **its own transition** when you switch to it (a paper sheet, the lamps, a camera flash, velvet curtains).
+- **Its own buttons, fields, tabs, labels and fonts** (Cinzel Decorative, IM Fell English, Pinyon Script, Special Elite, Source Serif 4).
+- **Background music**, off by default: the note button in the top bar or Settings → Preferences (on/off and volume, kept on this device). Public-domain / CC0 recordings, listed in [docs/Credits.md](docs/Credits.md).
+
+Also:
+- **One hand per mode**: each mode writes the whole interface and your notes in one hand or typewriter (Courier Prime, Caveat, Special Elite, Dancing Script).
+- **Tidy text selection**: notes and prose can be selected; buttons, tabs, labels and cards cannot. The selection colour matches the mode.
+- **Opening a note from a mode view**: the card leaves its frame and comes towards you in 3D, then becomes the note. **Leaving a note** for Home plays the mode's own return.
+- **Music carries on** across pages, reloads and sign-in; each piece resumes where it was.
+- **Phones**: long dates and details wrap instead of pushing the page wider.
+- The CSP allows same-origin media (for the music).
+
+Fixes:
+- Hover never moves an element's own box, so nothing bounces when the pointer rests on an edge.
+- Button labels are centred exactly.
+- Evidence threads and pins appear only once the page has settled and stay on their cards while scrolling; their layers no longer keep the page longer than its content.
+
+Dependencies and security:
+- Next.js 16.5.1, ESLint 10.16.0, typescript-eslint 8.75.0, actions/setup-node 7.2.0.
+- Security updates for cross-spawn (7.1.2), websocket-driver (0.8.3) and minimatch (11.0.12); `npm audit` reports 0 vulnerabilities.
+
 ## 1.0.2 · 2026-11-28
 
 Security:
