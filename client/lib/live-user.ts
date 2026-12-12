@@ -8,7 +8,7 @@ import type { HomeTab, Mode, NextDayBehavior } from "@/shared/limits";
  *
  * Pages get the user from the server render, which can be a little behind for a short while: the client router
  * keeps a visited page for 30 s and the server keeps a profile for 15 s (both save Firestore reads). Without this,
- * changing Sonata → Palace and coming back to Settings could show Sonata again. Every successful change is recorded
+ * changing the mode and coming back to Settings could show the old mode again. Every successful change is recorded
  * here (and in sessionStorage for 2 minutes, to survive a reload) and wins over older server data.
  */
 export interface LiveSettings { mode: Mode; timeZone: string; nextDay: NextDayBehavior; fontScale: number; homeTab: HomeTab }

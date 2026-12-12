@@ -3,7 +3,7 @@ import { dayKey, dayLabel, isValidDay, isValidTimeZone } from "@/shared/day";
 import { fileNameFor, NOTE_SEPARATOR, parseNotes, serializeNote, serializeNotes } from "@/shared/markdown-io";
 import { adminCreateUserSchema, importChunkSchema, profileSchema, saveEntrySchema, settingsSchema } from "@/shared/schemas";
 import { cleanText, preview, wordCount } from "@/shared/text";
-import { LIMITS } from "@/shared/limits";
+import { DEFAULT_MODE, LIMITS, MODES, toMode } from "@/shared/limits";
 
 describe("days", () => {
   it("computes the calendar day in the writer's time zone", () => {
@@ -73,7 +73,7 @@ describe("markdown interchange", () => {
 
 describe("schemas", () => {
   it("are strict (no mass assignment)", () => {
-    expect(settingsSchema.safeParse({ mode: "palace", role: "admin" }).success).toBe(false);
+    expect(settingsSchema.safeParse({ mode: "rose", role: "admin" }).success).toBe(false);
     expect(saveEntrySchema.safeParse({ body: "x", ownerUid: "someone" }).success).toBe(false);
   });
   it("cap entry size in bytes", () => {
@@ -88,7 +88,16 @@ describe("schemas", () => {
   });
   it("only accept known modes", () => {
     expect(settingsSchema.safeParse({ mode: "neon" }).success).toBe(false);
-    expect(settingsSchema.safeParse({ mode: "sonata", nextDay: "ask", timeZone: "Asia/Jakarta" }).success).toBe(true);
+    expect(settingsSchema.safeParse({ mode: "salon", nextDay: "ask", timeZone: "Asia/Jakarta" }).success).toBe(true);
+    expect(settingsSchema.safeParse({ mode: "palace" }).success).toBe(false); // retired modes cannot be saved again
+  });
+  it("map retired and unknown modes to a current one", () => {
+    expect(MODES).toEqual(["casebook", "salon", "evidence", "rose"]);
+    expect(toMode("palace")).toBe("casebook");
+    expect(toMode("sonata")).toBe("salon");
+    expect(toMode("evidence")).toBe("evidence");
+    expect(toMode("neon")).toBe(DEFAULT_MODE);
+    expect(toMode(undefined)).toBe(DEFAULT_MODE);
   });
   it("enforce password length when creating accounts", () => {
     expect(adminCreateUserSchema.safeParse({ email: "a@b.co", username: "abc", password: "short" }).success).toBe(false);

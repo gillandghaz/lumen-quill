@@ -67,7 +67,7 @@ await db.runTransaction(async (tx) => {
     createdBy: prev?.createdBy ?? "bootstrap",
     lastLoginAt: prev?.lastLoginAt ?? null,
     usernameChangedAt: prev?.usernameChangedAt ?? null,
-    settings: prev?.settings ?? { mode: "sonata", timeZone: "Asia/Jakarta", nextDay: "ask", fontScale: 1 },
+    settings: prev?.settings ?? { mode: "casebook", timeZone: "Asia/Jakarta", nextDay: "ask", fontScale: 1 },
   });
 });
 // The new claim applies to fresh tokens only: sign out of everything once.

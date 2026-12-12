@@ -9,7 +9,7 @@ import {
 } from "@firebase/auth";
 import { clientAuth } from "./firebase-client";
 import { clearLiveUser } from "@/client/lib/live-user";
-import { MODE_COOKIE } from "@/shared/limits";
+import { isMode, MODE_COOKIE } from "@/shared/limits";
 
 /** Result codes mapped to text by the UI. Messages are deliberately generic (no account enumeration). */
 export type AuthResult =
@@ -43,7 +43,7 @@ async function exchange(): Promise<AuthResult> {
   if (res.ok) {
     clearLiveUser();
     const mode = ((await res.json().catch(() => ({}))) as { mode?: string }).mode;
-    if (mode === "sonata" || mode === "palace") {
+    if (isMode(mode)) {
       const secure = window.location.protocol === "https:" ? "; Secure" : "";
       document.cookie = `${MODE_COOKIE}=${mode}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
     }

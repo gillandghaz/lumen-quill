@@ -3,7 +3,7 @@ import { COLLECTIONS, USERNAME_CHANGE_INTERVAL_MS } from "../config";
 import { HttpError } from "../errors";
 import type { Role } from "../auth";
 import { DEFAULT_TIME_ZONE } from "@/shared/day";
-import type { HomeTab, Mode, NextDayBehavior } from "@/shared/limits";
+import { DEFAULT_MODE, toMode, type HomeTab, type Mode, type NextDayBehavior } from "@/shared/limits";
 
 export interface UserSettings {
   mode: Mode;
@@ -30,7 +30,7 @@ export interface Profile {
   settings: UserSettings;
 }
 
-export const DEFAULT_SETTINGS: UserSettings = { mode: "sonata", timeZone: DEFAULT_TIME_ZONE, nextDay: "ask", fontScale: 1, homeTab: "overview" };
+export const DEFAULT_SETTINGS: UserSettings = { mode: DEFAULT_MODE, timeZone: DEFAULT_TIME_ZONE, nextDay: "ask", fontScale: 1, homeTab: "overview" };
 
 /** Reserved names cannot be taken by anyone (impersonation of staff/system). */
 const RESERVED = new Set(["admin", "administrator", "root", "system", "support", "lumen", "lumenquill", "quill", "security", "staff", "owner", "help", "api", "null", "undefined"]);
@@ -52,7 +52,7 @@ export function normalizeProfile(uid: string, d: Record<string, unknown>): Profi
       lastDay: typeof (d["writing"] as { lastDay?: unknown } | undefined)?.lastDay === "string" ? (d["writing"] as { lastDay: string }).lastDay : null,
       streak: typeof (d["writing"] as { streak?: unknown } | undefined)?.streak === "number" ? (d["writing"] as { streak: number }).streak : 0,
     },
-    settings: { ...DEFAULT_SETTINGS, ...s },
+    settings: { ...DEFAULT_SETTINGS, ...s, mode: toMode(s.mode) },
   };
 }
 

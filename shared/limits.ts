@@ -17,9 +17,14 @@ export const LIMITS = {
   passwordMax: 128,
 } as const;
 
-export const MODES = ["sonata", "palace"] as const;
+/** Display modes (themes): Casebook, Salon, Evidence and Rose. */
+export const MODES = ["casebook", "salon", "evidence", "rose"] as const;
 export type Mode = (typeof MODES)[number];
+export const DEFAULT_MODE: Mode = "casebook";
 export const isMode = (v: unknown): v is Mode => typeof v === "string" && (MODES as readonly string[]).includes(v);
+/** Modes before v1.1 (Sonata, Palace) are still stored for some accounts and cookies: map them to their successors. */
+const LEGACY_MODES: Record<string, Mode> = { palace: "casebook", sonata: "salon" };
+export const toMode = (v: unknown): Mode => (isMode(v) ? v : typeof v === "string" && LEGACY_MODES[v] ? LEGACY_MODES[v] : DEFAULT_MODE);
 export const MODE_COOKIE = "la_mode";
 
 /** What "Write" does when the latest note was last written on an earlier day. */
