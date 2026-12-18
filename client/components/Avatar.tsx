@@ -4,7 +4,7 @@ import { useState } from "react";
 
 /**
  * Profile photo, or the themed default: the Lumen Quill emblem (a quill nib inside an orbit) with the user's
- * initial, drawn in the current mode's colours (Sonata: gold on night; Palace: gilt on ivory).
+ * initial, drawn in the current mode's colours (each mode draws it as its own seal).
  */
 export function Avatar({ uid, version, name, size = 36 }: { uid: string; version: number | null; name: string; size?: number }) {
   const [failedFor, setFailedFor] = useState<number | null>(null);

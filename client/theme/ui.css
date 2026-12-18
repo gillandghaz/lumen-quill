@@ -14,7 +14,7 @@
 }
 
 /* Keep the layout from jumping when a page grows a scrollbar (the top bar never shifts). */
-html { scrollbar-gutter: stable; scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 
 /* ---- Mode change: colours glide instead of flashing --------------- */
 body,
@@ -27,7 +27,6 @@ body,
     transform var(--t) var(--ease),
     opacity var(--t) var(--ease);
 }
-.mode-shift .backdrop { transition: opacity var(--t-slow) var(--ease); }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 520ms; animation-timing-function: var(--ease); }
 
@@ -63,15 +62,11 @@ body,
   pointer-events: none;
 }
 .btn:not(:disabled):hover::after { transform: translateX(120%); }
-[data-mode="sonata"] .btn-primary:not(:disabled):hover { box-shadow: 0 0 32px rgba(233, 201, 131, 0.45); }
-[data-mode="palace"] .btn:not(:disabled):hover { box-shadow: 0 6px 18px rgba(27, 33, 64, 0.12); }
 .btn-danger-solid { background: var(--danger); border-color: var(--danger); color: #fff; }
-[data-mode="palace"] .btn-danger-solid { color: #fbf7ec; }
 label.btn[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 
 .panel:hover { border-color: color-mix(in srgb, var(--line-strong) 70%, var(--line)); }
 .note-card:hover, .note-row:hover, .timeline-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-[data-mode="sonata"] .note-card:hover { border-left-color: var(--accent); }
 .stat:hover { transform: translateY(-2px); border-color: var(--line-strong); }
 .choice:hover { transform: translateY(-1px); }
 .input:hover, .select:hover { border-color: var(--line-strong); }
@@ -201,10 +196,6 @@ label.btn[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 .av-ring { stroke: var(--accent); stroke-opacity: 0.55; stroke-width: 1; }
 .av-nib { stroke: var(--accent); stroke-opacity: 0.35; stroke-width: 1; }
 .av-letter { fill: var(--accent); font-family: var(--font-display); font-size: 14px; font-weight: 600; letter-spacing: 0; }
-[data-mode="sonata"] .av-bg { fill: #121a2f; }
-[data-mode="sonata"] .av-nib { stroke: var(--accent-2); }
-[data-mode="palace"] .av-bg { fill: #f3f1ea; }
-[data-mode="palace"] .av-letter { fill: var(--accent-2); }
 
 /* ---- Tabs: an underline that grows in ----------------------------- */
 .tab { position: relative; border-bottom: 0; }
@@ -257,7 +248,6 @@ label.btn[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 /* Month labels sit to the right of the rail, never on top of the dots and line. */
 .month { font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin: 1.25rem 0 0.6rem; padding-left: 0.1rem; font-family: var(--font-mono); }
 .timeline > div:first-child .month { margin-top: 0; }
-[data-mode="palace"] .month { font-family: var(--font-display); color: var(--accent); }
 .timeline-item {
   position: relative;
   display: grid;
@@ -274,7 +264,6 @@ label.btn[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 .timeline-dot { position: absolute; left: calc(-1.4rem + 0.12rem); top: 1.05rem; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); transition: background var(--t) var(--ease), transform var(--t) var(--ease); }
 .timeline-item:hover .timeline-dot { background: var(--accent); transform: scale(1.25); }
 .timeline-day { font-family: var(--font-display); letter-spacing: 0.06em; color: var(--accent); white-space: nowrap; font-size: 0.92rem; }
-[data-mode="palace"] .timeline-day { font-family: var(--font-body); font-style: italic; font-size: 1.05rem; letter-spacing: 0; }
 .timeline-note { font-weight: 600; min-width: 0; }
 .timeline-preview { grid-column: 1 / -1; color: var(--muted); font-size: 0.92rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .timeline-words { grid-column: 3; grid-row: 1; }
@@ -462,7 +451,7 @@ label.btn[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 .editor-rendered ul, .editor-rendered ol { margin: 0 0 0.6em; padding-left: 1.4em; }
 .editor-rendered blockquote { margin: 0 0 0.6em; padding-left: 0.9rem; border-left: 2px solid var(--accent); color: var(--muted); }
 .editor-rendered h3, .editor-rendered h4 { margin: 0.2em 0 0.4em; font-size: 1.05em; letter-spacing: 0.04em; }
-.editor-rendered code { font-family: var(--font-mono); font-size: 0.88em; background: var(--panel-2); padding: 0.05em 0.35em; }
+.editor-rendered code { font-family: var(--font-code); font-size: 0.88em; background: var(--panel-2); padding: 0.05em 0.35em; }
 .editor-today.editor-rendered { min-height: 14rem; }
 .editor-today.editor-rendered:hover { border-color: var(--line-strong); }
 .editor-locked.editor-rendered { cursor: default; }
@@ -511,6 +500,5 @@ label.btn[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 /* Admin tables: headers and dates on one line. */
 .table th, .table td.small { white-space: nowrap; }
 
-/* Formatted (read) views use the real italic faces: Inter Italic in Sonata, Cormorant Garamond Italic in Palace. */
-.editor-rendered em, .entry-read em { font-style: italic; }
-[data-mode="palace"] .editor-rendered em, [data-mode="palace"] .entry-read em { font-family: var(--f-cormorant), Georgia, serif; }
+/* Formatted (read) views use the real italic face of the mode (see --font-italic). */
+.editor-rendered em, .entry-read em { font-style: italic; font-family: var(--font-italic); }
