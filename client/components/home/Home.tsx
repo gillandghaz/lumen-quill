@@ -6,7 +6,13 @@ import { useLiveSetting, useLiveUser } from "@/client/lib/live-user";
 import { OverviewTab } from "./OverviewTab";
 import { NotesTab } from "./NotesTab";
 import { ArchiveTab } from "./ArchiveTab";
+import { ModeViewTab } from "./ModeViewTab";
 import { useWriteToday } from "./useWriteToday";
+import { useMode } from "@/client/lib/use-mode";
+import { VIEW_LABEL } from "@/client/theme/modeviews";
+
+/** Home tabs, plus "view": the current mode's own view (not a saved "Open on" choice). */
+type Tab = HomeTab | "view";
 
 const TABS: { id: HomeTab; label: string }[] = [
   { id: "overview", label: "Overview" },
@@ -18,7 +24,8 @@ export function Home({ username, initialTab, explicitTab }: { username: string; 
   const openOn = useLiveSetting("homeTab", initialTab);
   const liveName = useLiveUser({ username, avatarVersion: null }).username;
   const startTab = explicitTab ? initialTab : openOn;
-  const [tab, setTab] = useState<HomeTab>(startTab);
+  const [tab, setTab] = useState<Tab>(startTab);
+  const mode = useMode();
   const [error, setError] = useState<string | null>(null);
   const w = useWriteToday(setError);
 
@@ -33,7 +40,7 @@ export function Home({ username, initialTab, explicitTab }: { username: string; 
     return () => window.removeEventListener("lq:home", reset);
   }, [openOn]);
 
-  function select(t: HomeTab) {
+  function select(t: Tab) {
     setTab(t);
     window.history.replaceState(null, "", `/home?tab=${t}`);
   }
@@ -57,7 +64,7 @@ export function Home({ username, initialTab, explicitTab }: { username: string; 
         {TABS.map((t) => (
           <button key={t.id} type="button" role="tab" className="tab" aria-selected={tab === t.id} onClick={() => select(t.id)}>{t.label}</button>
         ))}
-        
+        <button type="button" role="tab" className="tab tab-special" aria-selected={tab === "view"} onClick={() => select("view")}>{VIEW_LABEL[mode]}</button>
       </div>
 
       {error && <p className="error" role="alert">{error}</p>}
@@ -66,6 +73,7 @@ export function Home({ username, initialTab, explicitTab }: { username: string; 
         {tab === "overview" && <OverviewTab onWrite={() => void w.write()} onOpen={select} />}
         {tab === "notes" && <NotesTab onWrite={() => void w.write()} />}
         {tab === "archive" && <ArchiveTab onWrite={() => void w.write()} />}
+        {tab === "view" && <ModeViewTab />}
       </div>
       {w.dialog}
     </>
