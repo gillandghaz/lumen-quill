@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { BrandLink } from "@/client/components/BrandLink";
 import { ProfileMenu } from "@/client/components/ProfileMenu";
+import { MusicToggle } from "@/client/components/MusicToggle";
 import { SessionWatcher } from "@/client/auth/SessionWatcher";
 import { LiveFontScale } from "@/client/components/LiveFontScale";
 import { loadPageContext } from "@/server/page-guards";
@@ -26,7 +27,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <LiveFontScale server={u.settings.fontScale} />
       <header className="topbar">
         <BrandLink href="/home" />
-        <ProfileMenu user={{ uid: u.uid, username: u.username, email: u.email, admin: u.admin, avatarVersion: u.avatarVersion }} />
+        <div className="topbar-end">
+          <MusicToggle />
+          <ProfileMenu user={{ uid: u.uid, username: u.username, email: u.email, admin: u.admin, avatarVersion: u.avatarVersion }} />
+        </div>
       </header>
       {children}
     </div>

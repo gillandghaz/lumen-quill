@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PageUser } from "@/server/page-guards";
 import { api, errorText } from "@/client/lib/api";
-import { applyMode } from "../ModeSwitch";
+import { applyMode, MODE_LABEL } from "../ModeSwitch";
+import { music, TRACKS, type MusicState } from "@/client/theme/music";
 import { updateLiveUser } from "@/client/lib/live-user";
-import type { HomeTab, Mode, NextDayBehavior } from "@/shared/limits";
+import { MODES, type HomeTab, type Mode, type NextDayBehavior } from "@/shared/limits";
 import { dayKey, shortDayLabel } from "@/shared/day";
 
 type Settings = PageUser["settings"];
@@ -55,9 +56,10 @@ export function PreferencesTab({ user }: { user: PageUser }) {
         {status && <span className={`save-state${status.ok ? "" : " is-error"}`} role="status">{status.text}</span>}
       </div>
 
-      <Row label="Mode" hint="Sonata: night sky and gold. Palace: silver vellum and royal ink.">
-        <Segmented<Mode> value={s.mode} options={[["sonata", "Sonata"], ["palace", "Palace"]]} onChange={(mode) => void save({ mode })} />
+      <Row label="Mode" hint="Casebook: case-sheets on a map. Salon: lamps and gilt. Evidence: the red-thread board. Rose: velvet and roses.">
+        <Segmented<Mode> value={s.mode} options={MODES.map((m) => [m, MODE_LABEL[m]] as [Mode, string])} onChange={(mode) => void save({ mode })} />
       </Row>
+      <MusicRows mode={s.mode} />
       <Row label="Open on" hint="The Home tab you see first.">
         <Segmented<HomeTab> value={s.homeTab} options={[["overview", "Overview"], ["notes", "Notes"], ["archive", "Archive"]]} onChange={(homeTab) => void save({ homeTab })} />
       </Row>
@@ -98,5 +100,21 @@ function Segmented<T extends string>({ value, options, onChange }: { value: T; o
         <button key={v} type="button" role="radio" aria-checked={value === v} className="seg" onClick={() => value !== v && onChange(v)}>{label}</button>
       ))}
     </div>
+  );
+}
+
+/** Background music: on/off and volume, kept on this device (not in your account). */
+function MusicRows({ mode }: { mode: Mode }) {
+  const [m, setM] = useState<MusicState>({ on: false, volume: 0.45 });
+  useEffect(() => { setM(music.get()); return music.subscribe(setM); }, []);
+  return (
+    <>
+      <Row label="Music" hint={m.on ? `Now: ${TRACKS[mode].title}. Each mode has its own piece.` : "Off. Each mode has its own piece of music."}>
+        <Segmented<"on" | "off"> value={m.on ? "on" : "off"} options={[["off", "Off"], ["on", "On"]]} onChange={(v) => music.setOn(v === "on")} />
+      </Row>
+      <Row label="Music volume" hint={`${Math.round(m.volume * 100)}%`}>
+        <input type="range" className="range" min={0} max={1} step={0.05} value={m.volume} aria-label="Music volume" disabled={!m.on} onChange={(e) => music.setVolume(Number(e.target.value))} />
+      </Row>
+    </>
   );
 }

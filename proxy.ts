@@ -23,7 +23,7 @@ export function buildCsp(nonce: string, dev: boolean): string {
     `frame-src${authDomain} https://accounts.google.com https://apis.google.com`,
     "worker-src 'self' blob:",
     "manifest-src 'self'",
-    "media-src 'none'",
+    "media-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
