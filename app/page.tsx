@@ -3,7 +3,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { BrandMark } from "@/client/components/BrandMark";
 import { LandingModes } from "@/client/components/LandingModes";
-import { isMode, MODE_COOKIE } from "@/shared/limits";
+import { MusicToggle } from "@/client/components/MusicToggle";
+import { DEFAULT_MODE, isMode, MODE_COOKIE, toMode } from "@/shared/limits";
 import { loadPageContext } from "@/server/page-guards";
 
 export default async function Landing() {
@@ -11,12 +12,15 @@ export default async function Landing() {
   // Signed in: straight to the app (Home opens on the tab chosen in Settings).
   if (ctx.configured && ctx.user) redirect("/home");
   const cm = jar.get(MODE_COOKIE)?.value;
-  const mode = ctx.configured && ctx.user ? ctx.user.settings.mode : isMode(cm) ? cm : "sonata";
+  const mode = ctx.configured && ctx.user ? ctx.user.settings.mode : isMode(cm) ? cm : cm ? toMode(cm) : DEFAULT_MODE;
   return (
     <>
       <header className="landing-top">
         <Link href="/" className="brand"><BrandMark />Lumen Quill</Link>
-        <Link className="btn btn-primary" href="/login">Sign in</Link>
+        <div className="topbar-end">
+          <MusicToggle />
+          <Link className="btn btn-primary" href="/login">Sign in</Link>
+        </div>
       </header>
 
       <main id="main">
@@ -30,7 +34,7 @@ export default async function Landing() {
             </p>
             <div className="btn-row">
               <Link className="btn btn-primary" href="/login">Sign in</Link>
-              <a className="btn btn-ghost" href="#modes">See the two modes</a>
+              <a className="btn btn-ghost" href="#modes">See the four modes</a>
             </div>
             <p className="hint" style={{ marginTop: "1rem" }}>Invitation only. Accounts are created by the archive keeper.</p>
           </div>
@@ -47,7 +51,7 @@ export default async function Landing() {
 
         <section className="features" aria-label="Features">
           <div className="panel feature"><h3 className="glyph">Dated by design</h3><p>Every day you write becomes its own section. Same day? It continues. A new day? You decide.</p></div>
-          <div className="panel feature"><h3 className="glyph">Two modes</h3><p>Sonata for luminous, modern focus. Palace for an engraved, old-world study. Switch at any time.</p></div>
+          <div className="panel feature"><h3 className="glyph">Four modes</h3><p>Casebook, Salon, Evidence and Rose: four worlds, each with its own music and its own way to see your notes.</p></div>
           <div className="panel feature"><h3 className="glyph">Private by default</h3><p>Sign in with Google or a password. Notes are only ever read by the server for you, never by the browser directly.</p></div>
           <div className="panel feature"><h3 className="glyph">Yours to take</h3><p>Export any note, or everything, as light Markdown or plain text. Import them back the same way.</p></div>
         </section>
@@ -57,7 +61,7 @@ export default async function Landing() {
 
       <footer className="footer">
         <span>© 2026 Lumen Quill</span>
-        <span>Sonata · Palace</span>
+        <span>Casebook · Salon · Evidence · Rose</span>
       </footer>
     </>
   );
