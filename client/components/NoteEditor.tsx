@@ -11,6 +11,7 @@ import { ExportButton } from "./ExportButton";
 import { Markdown } from "./Markdown";
 import { LiveText } from "./LiveText";
 import { confirmLeave, setPending } from "@/client/lib/unsaved";
+import { leaveTo } from "@/client/lib/page-motion";
 
 interface Entry { day: string; body: string; words: number; createdAt: number; updatedAt: number }
 interface NoteMeta { id: string; title: string; entryCount: number; words: number; lastDay: string | null }
@@ -100,7 +101,7 @@ export function NoteEditor({ id, continueToday }: { id: string; continueToday: b
   return (
     <>
       <div className="note-top">
-        <button type="button" className="link-btn" onClick={() => { if (confirmLeave()) router.push("/home"); }}>← Home</button>
+        <button type="button" className="link-btn" onClick={() => { if (confirmLeave()) leaveTo(router, "/home"); }}>← Home</button>
         <SaveBadge state={open ? state : "idle"} />
       </div>
       <div className="note-head">
